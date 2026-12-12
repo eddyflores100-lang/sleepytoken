@@ -332,6 +332,9 @@ pub fn format_show(cfg: &Config, explicit: Option<&Path>) -> Result<String> {
             if over.enabled == Some(false) {
                 notes.push("disabled".to_string());
             }
+            if let Some(daily) = &over.daily_requests {
+                notes.push(format!("daily requests: {daily}"));
+            }
             if let Some(r) = over.reserve_percent {
                 notes.push(format!("reserve {r}%"));
             }
